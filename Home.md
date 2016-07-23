@@ -21,8 +21,8 @@ Capa con la lógica de negocio. Contiene los casos de uso y se comunica con el r
 
 Hace de puente entre los datos y la vista a través de la interface PersonRepository que expone métodos para obtener una lista de personas y para actualizar una persona y los siguientes casos de uso:
 
-* GetPersons.- Para obtener el listado de personas
-* UpdatePerson.- Para actualizar una persona
+* GetPersons.- Para obtener el listado de personas.
+* UpdatePerson.- Para modificar una persona.
 
 ### Data
 Capa de datos de la aplicación. Contiene las llamadas a los servicios rest y la capa de persistencia local. Es una librería android con dependencia de la capa del dominio.
@@ -33,6 +33,7 @@ Utiliza las librerías:
 * Retrofit ([http://square.github.io/retrofit/](http://square.github.io/retrofit/)) Para las llamadas REST
 * GSON ([https://github.com/google/gson](https://github.com/google/gson)) Para el tratamiento de JSON
 
-Cuando la capa de presentación quiere obtener o modificar datos del modelo, esta capa será la encargada de obtenerlos y devolvérselos para que los muestre. Tenemos dos fuentes de datos distintas, una base de datos local y un servicio rest. Primero trata de obtener datos en local, y si no lo consigue, se llama al servicio rest y si consigue obtenerlos se persisten y se devuelven a la vista.
+Cuando la capa de presentación quiere obtener o modificar datos del modelo, esta capa será la encargada de obtenerlos y devolvérselos para que los muestre. Tenemos dos fuentes de datos distintas, una base de datos local y un servicio rest. Primero trata de obtener datos en local y, si no los hay, llama al servicio rest. Si consigue obtener datos, se persisten y se devuelven a la vista.
 
 ## Esquema general
+![Esquema general](https://github.com/jesuscoro/ot_tinder/blob/master/esquema.png)
