@@ -5,9 +5,10 @@ Aplicación que muestra un listado de personas permitiéndonos seleccionar qué 
 Está estructurada en 3 módulos, app, data y domain
 
 ## Módulos
-
 ### App
-Capa de presentación de datos. Es una aplicación Android que Contiene Activities, Fragments y todos los controles y componentes típicos de una aplicación. Sigue el patrón MVP (Model-View-Presenter).
+Capa de presentación de datos. Es una aplicación Android que Contiene Activities, Fragments y todos los controles y componentes típicos de una aplicación. 
+
+Sigue el patrón MVP (Model-View-Presenter), con el que se consigue separar los casos de uso de la vista. En las Activities y los Fragments (View) no hay ningún tipo de lógica más allá de qué hacer con la vista (ocultar o mostrar controles, modificar el aspecto de un botón, etc). Por su parte, la capa de presentación (Presenter) es el encargado de obtener los datos (Model) a través de implementaciones de los casos de uso del dominio.
 
 Utiliza las librerías:
 * Glide ([https://github.com/bumptech/glide](https://github.com/bumptech/glide)) para mostrar imágenes
@@ -31,3 +32,7 @@ Utiliza las librerías:
 * SugarORM ([http://satyan.github.io/sugar/](http://satyan.github.io/sugar/)) Para la capa de persistencia
 * Retrofit ([http://square.github.io/retrofit/](http://square.github.io/retrofit/)) Para las llamadas REST
 * GSON ([https://github.com/google/gson](https://github.com/google/gson)) Para el tratamiento de JSON
+
+Cuando la capa de presentación quiere obtener o modificar datos del modelo, esta capa será la encargada de obtenerlos y devolvérselos para que los muestre. Tenemos dos fuentes de datos distintas, una base de datos local y un servicio rest. Primero trata de obtener datos en local, y si no lo consigue, se llama al servicio rest y si consigue obtenerlos se persisten y se devuelven a la vista.
+
+## Esquema general
